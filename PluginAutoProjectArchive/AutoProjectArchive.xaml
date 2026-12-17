@@ -1,0 +1,59 @@
+﻿<plugInInterface:PluginBase  x:Class="PluginAutoProjectArchive.AutoProjectArchive"
+            xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+            xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+            xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+            xmlns:local="clr-namespace:PluginAutoProjectArchive"
+            xmlns:plugInInterface="clr-namespace:PluginInterface;assembly=PluginInterface"
+            mc:Ignorable="d" 
+            d:DesignHeight="450" d:DesignWidth="800">
+    <plugInInterface:PluginBase.Resources>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+    </plugInInterface:PluginBase.Resources>
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="351*"/>
+            <ColumnDefinition Width="449*"/>
+        </Grid.ColumnDefinitions>
+        <ListBox x:Name="lb_path" Margin="10,35,61,10"/>
+        <Button x:Name="btn_path_add" Content="+" HorizontalAlignment="Right" Margin="0,37,16,0" VerticalAlignment="Top" Width="40" FontWeight="Bold" Click="Btn_path_add_Click" Height="20"/>
+        <Button x:Name="btn_path_del" Content="-" HorizontalAlignment="Right" Margin="0,62,16,0" VerticalAlignment="Top" Width="40" FontWeight="Bold" Click="Btn_path_del_Click" Height="20"/>
+        <Label x:Name="label" Content="Source Folder" HorizontalAlignment="Left" Margin="10,10,0,0" VerticalAlignment="Top" RenderTransformOrigin="-0.228,0.474" Height="26" Width="83"/>
+        <Grid Grid.Column="1" Margin="11,10,10,0" Height="190" VerticalAlignment="Top">
+            <Label x:Name="label1" Content="Zip Destination" HorizontalAlignment="Left" VerticalAlignment="Top" Height="26" Width="121"/>
+            <TextBox x:Name="tb_path_zip" Height="23" Margin="0,25,55,0" TextWrapping="Wrap" VerticalAlignment="Top" Tag="s_zippath"/>
+            <Button x:Name="btn_path_zip" Content="..." HorizontalAlignment="Right" Margin="0,28,10,0" VerticalAlignment="Top" Width="40" FontWeight="Bold" Click="Btn_path_zip_Click" Height="20"/>
+            <Label x:Name="label1_Copy" Content="Custom Prefix" HorizontalAlignment="Left" VerticalAlignment="Top" Height="26" Width="121" Margin="0,136,0,-27"/>
+            <TextBox x:Name="tb_custom_prefix" Height="23" Margin="0,161,55,-49" TextWrapping="Wrap" VerticalAlignment="Top" Tag="s_customprefix"/>
+            <Label x:Name="label1_Copy1" Content="Zip Destination 2" HorizontalAlignment="Left" VerticalAlignment="Top" Height="26" Width="121" Margin="0,54,0,0"/>
+            <TextBox x:Name="tb_path_zip_2" Height="23" Margin="0,79,55,0" TextWrapping="Wrap" VerticalAlignment="Top" Tag="s_zippath2"/>
+            <Button x:Name="btn_path_zip_2" Content="..." HorizontalAlignment="Right" Margin="0,82,10,0" VerticalAlignment="Top" Width="40" FontWeight="Bold" Height="20" Click="Btn_path_zip_2_Click"/>
+        </Grid>
+        <Button x:Name="btn_execute" Content="Archive" Margin="0,0,10,10" Click="Btn_execute_Click" Grid.Column="1" Height="20" VerticalAlignment="Bottom" HorizontalAlignment="Right" Width="123"/>
+        <Grid Grid.Column="1" Margin="10,239,10,0" Height="155" VerticalAlignment="Top" Visibility="{Binding IsChecked, Converter={StaticResource BooleanToVisibilityConverter}, ElementName=cb_upload}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1*"/>
+                <ColumnDefinition Width="1*"/>
+            </Grid.ColumnDefinitions>
+            <TextBox x:Name="tb_oc_server" Height="23" Margin="0,26,0,0" VerticalAlignment="Top" Tag="s_ocserver" Grid.ColumnSpan="2"/>
+            <TextBox x:Name="tb_oc_path" Height="23" Margin="0,74,0,0" Text="/Test/" VerticalAlignment="Top" Tag="s_ocpath" Grid.ColumnSpan="2"/>
+            <Label x:Name="label2" Content="Owncloud Server" HorizontalAlignment="Left" VerticalAlignment="Top" RenderTransformOrigin="0.377,-0.077" Height="26" Width="100"/>
+            <Label x:Name="label3" Content="Upload Destination" HorizontalAlignment="Left" Margin="0,48,0,0" VerticalAlignment="Top" Height="26" Width="112"/>
+            <Grid Margin="0,106,0,0" Grid.ColumnSpan="2">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <TextBox x:Name="tb_oc_user" Height="23" Margin="0,26,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Tag="s_ocuser" HorizontalAlignment="Left" Width="204"/>
+                <Label x:Name="label4" Content="User" VerticalAlignment="Top" Height="26" HorizontalAlignment="Left" Width="34"/>
+                <Label x:Name="label4_Copy" Content="Password" HorizontalAlignment="Left" VerticalAlignment="Top" Height="26" Width="58" Grid.Column="1" RenderTransformOrigin="0.405,0.538"/>
+                <PasswordBox x:Name="tb_oc_pwd" Grid.Column="1" Margin="0,26,10,0" VerticalAlignment="Top" Height="23" Tag="s_ocpwd"/>
+
+            </Grid>
+
+        </Grid>
+        <CheckBox x:Name="cb_upload" Content="Upload Zips?" Grid.Column="1" HorizontalAlignment="Left" Margin="10,219,0,0" VerticalAlignment="Top" Tag="s_uploadzip" IsChecked="True"/>
+        <CheckBox x:Name="cb_dateprefix" Content="Use Date Prefix" Grid.Column="1" HorizontalAlignment="Left" Margin="11,125,0,0" VerticalAlignment="Top" RenderTransformOrigin="0.817,-0.133" IsChecked="True" Tag="s_dateprefix"/>
+
+    </Grid>
+</plugInInterface:PluginBase>

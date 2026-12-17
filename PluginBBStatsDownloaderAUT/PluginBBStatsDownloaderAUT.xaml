@@ -1,0 +1,58 @@
+<plugInInterface:PluginBase x:Class="PluginBBStatsDownloaderAUT.BBStatsDownloaderAut"
+            xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+            xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+            xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+            xmlns:wf="clr-namespace:System.Windows.Forms;assembly=System.Windows.Forms"
+            xmlns:local="clr-namespace:PluginBBStatsDownloaderAUT"
+            xmlns:plugInInterface="clr-namespace:PluginInterface;assembly=PluginInterface"
+            mc:Ignorable="d" 
+            d:DesignHeight="450" d:DesignWidth="800">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="100"/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        <Label x:Name="label" Content="Stats" HorizontalAlignment="Left" VerticalAlignment="Top" Height="26" Width="35" Margin="11,0,0,0"/>
+        <TextBox x:Name="tb_web_stat" Height="23" TextWrapping="Wrap" Text="http://www.fibalivestats.com/u/OEBL/931390/st.html" VerticalAlignment="Top" Margin="10,26,194,0" GotFocus="tb_web_stat_GotFocus" LostFocus="tb_web_stat_LostFocus" Tag="s_webadress"/>
+        <Button x:Name="btn_update" Content="Update Stats" HorizontalAlignment="Right" VerticalAlignment="Top" Width="119" Margin="0,75,10,0" Height="20" Click="btn_update_Click"/>
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="297"/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+            <ListView x:Name="lv_stats" HorizontalAlignment="Left" Margin="10,0,0,10"  Width="287" ItemsSource="{Binding Stats}" ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.VerticalScrollBarVisibility="Visible">
+                <ListView.View>
+                    <GridView>
+                        <GridViewColumn DisplayMemberBinding="{Binding Statname}" Header="Stat Name" Width="122"/>
+                        <GridViewColumn DisplayMemberBinding="{Binding Team1}" Header="Team 1" Width="65"/>
+                        <GridViewColumn DisplayMemberBinding="{Binding Team2}" Header="Team 2" Width="65"/>
+                    </GridView>
+                </ListView.View>
+            </ListView>
+            <ListView x:Name="listView" Margin="0,0,5,10" ItemsSource="{Binding Leaders}" Grid.Column="1">
+                <ListView.View>
+                    <GridView>
+                        <GridViewColumn DisplayMemberBinding="{Binding Name}" Header="Name"/>
+                        <GridViewColumn DisplayMemberBinding="{Binding Place}" Header="Place"/>
+                        <GridViewColumn DisplayMemberBinding="{Binding Team1Name}" Header="Team 1 Name"/>
+                        <GridViewColumn DisplayMemberBinding="{Binding Team1Number}" Header="Team 1 Nr"/>
+                        <GridViewColumn DisplayMemberBinding="{Binding Team1Value}" Header="Team 1 Value"/>
+                        <GridViewColumn DisplayMemberBinding="{Binding Team2Name}" Header="Team 2 Name"/>
+                        <GridViewColumn DisplayMemberBinding="{Binding Team2Number}" Header="Team 2 Nr"/>
+                        <GridViewColumn DisplayMemberBinding="{Binding Team2Value}" Header="Team 2 Value"/>
+                    </GridView>
+                </ListView.View>
+            </ListView>
+        </Grid>
+        <Grid x:Name="gr_stat" Margin="11,3,10,10" Background="#FFDCD7D7" Grid.Row="1">
+            <WindowsFormsHost>
+                <wf:WebBrowser x:Name="wb_stat"></wf:WebBrowser>
+            </WindowsFormsHost>
+        </Grid>
+        <Button x:Name="btn_load" Content="Load/Update WEB" HorizontalAlignment="Right" VerticalAlignment="Top" Width="119" Margin="0,26,10,0" Height="20" Click="btn_load_Click"/>
+        <CheckBox x:Name="cb_autoupdate" Content="Auto Update" HorizontalAlignment="Right" Margin="0,75,194,0" VerticalAlignment="Top" Checked="cb_autoupdate_Checked" Unchecked="cb_autoupdate_Unchecked"/>
+        <CheckBox x:Name="cb_exportfile" Content="File Export" HorizontalAlignment="Left" Margin="11,63,0,0" VerticalAlignment="Top" Tag="s_fileexport"/>
+        <TextBox x:Name="tb_fileexportpath" HorizontalAlignment="Left" Height="23" Margin="103,61,0,0" TextWrapping="Wrap" Text="d:\" VerticalAlignment="Top" Width="269" Tag="s_fileexportpath"/>
+    </Grid>
+</plugInInterface:PluginBase>

@@ -1,0 +1,25 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <OutputType>Library</OutputType>
+    <RootNamespace>PluginVizSMDistributor</RootNamespace>
+    <AssemblyName>PluginVizSMDistributor</AssemblyName>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <OutputPath>..\bin80\$(MSBuildProjectName)\</OutputPath>
+    <NoWarn>1701;1702;1416;</NoWarn>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <OutputPath>..\binRelease80\$(MSBuildProjectName)\</OutputPath>
+    <NoWarn>1701;1702;1416;</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\InterfaceVizSMDistributor\InterfaceVizSMDistributor.csproj" />
+    <ProjectReference Include="..\PluginInterface\PluginInterface.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="AssemblyLibrary" Version="1.1.3" />
+    <PackageReference Include="Microsoft.AspNetCore.SystemWebAdapters" Version="2.3.0" />
+    <PackageReference Include="System.Configuration.ConfigurationManager" Version="11.0.1" />
+  </ItemGroup>
+</Project>

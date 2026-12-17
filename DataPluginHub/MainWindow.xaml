@@ -1,0 +1,25 @@
+﻿<Window x:Name="wnd_main" x:Class="DataPluginHub.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:DataPluginHub"
+        mc:Ignorable="d"
+        Title="Data Provider" Height="483.135" Width="562.708" Closing="Wnd_main_Closing" Loaded="Wnd_main_Loaded">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="140"/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        <TabControl x:Name="tc_addins" Grid.Column="1" Margin="0">
+        </TabControl>
+        <TextBox x:Name="tb_serverport" Height="23" Margin="10,41,10,0" TextWrapping="Wrap" Text="21000" VerticalAlignment="Top"/>
+        <Label x:Name="label" Content="TCP Server Port" HorizontalAlignment="Left" Margin="10,10,0,0" VerticalAlignment="Top" Height="26" Width="91"/>
+        <Button x:Name="btn_server" Content="Start Server" HorizontalAlignment="Left" Margin="10,69,0,0" VerticalAlignment="Top" Width="90" Click="Btn_server_Click" Height="20"/>
+        <ListBox x:Name="lb_clients" Height="135" Margin="10,112,10,0" VerticalAlignment="Top">
+        </ListBox>
+        <CheckBox x:Name="cb_supress" Content="Supress Log" HorizontalAlignment="Left" Margin="10,260,0,0" VerticalAlignment="Top" Click="Cb_supress_Click"/>
+        <Button x:Name="btn_save_settings" Content="Save Settings" HorizontalAlignment="Left" Margin="10,308,0,0" VerticalAlignment="Top" Width="90" Click="Btn_save_settings_Click"/>
+        <CheckBox x:Name="cb_logstacktrace" Content="Log Stack Trace" HorizontalAlignment="Left" Margin="10,280,0,0" VerticalAlignment="Top" Click="Cb_supress_Copy_Click"/>
+    </Grid>
+</Window>

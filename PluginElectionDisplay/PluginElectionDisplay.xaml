@@ -1,0 +1,49 @@
+﻿<plugInInterface:PluginBase 
+    x:Name="uc_display" 
+    x:Class="PluginElectionDisplay.ElectionDisplay"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:plugInInterface="clr-namespace:PluginInterface;assembly=PluginInterface"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <Grid>
+        <ListView x:Name="lv_data" ItemsSource="{Binding Display, ElementName=uc_display}">
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn DisplayMemberBinding="{Binding Gkz}" Header="G"/>
+                    <GridViewColumn DisplayMemberBinding="{Binding Desc}" Header="Description"/>
+                    <GridViewColumn DisplayMemberBinding="{Binding Wb}" Header="WB"/>
+                    <GridViewColumn DisplayMemberBinding="{Binding Abg}" Header="ABG"/>
+                    <GridViewColumn DisplayMemberBinding="{Binding Valid}" Header="Valid"/>
+                    <GridViewColumn DisplayMemberBinding="{Binding Invalid}" Header="Invalid"/>
+                    <GridViewColumn DisplayMemberBinding="{Binding PName1}" Header="Name 1"/>
+                    <GridViewColumn DisplayMemberBinding="{Binding PCount1}" Header="Count 1"/>
+                    <GridViewColumn DisplayMemberBinding="{Binding PName2}" Header="Name 2"/>
+                    <GridViewColumn DisplayMemberBinding="{Binding PCount2}" Header="Count 2"/>
+                    <GridViewColumn DisplayMemberBinding="{Binding PName3}" Header="Name 3"/>
+                    <GridViewColumn DisplayMemberBinding="{Binding PCount3}" Header="Count 3"/>
+                    <GridViewColumn DisplayMemberBinding="{Binding PName4}" Header="Name 4"/>
+                    <GridViewColumn DisplayMemberBinding="{Binding PCount4}" Header="Count 4"/>
+                    <GridViewColumn DisplayMemberBinding="{Binding PName5}" Header="Name 5"/>
+                    <GridViewColumn DisplayMemberBinding="{Binding PCount5}" Header="Count 5"/>
+                    <GridViewColumn DisplayMemberBinding="{Binding PName6}" Header="Name 6"/>
+                    <GridViewColumn DisplayMemberBinding="{Binding PCount6}" Header="Count 6"/>
+                    <GridViewColumn DisplayMemberBinding="{Binding PName7}" Header="Name 7"/>
+                    <GridViewColumn DisplayMemberBinding="{Binding PCount7}" Header="Count 7"/>
+                    <GridViewColumn DisplayMemberBinding="{Binding PName8}" Header="Name 8"/>
+                    <GridViewColumn DisplayMemberBinding="{Binding PCount8}" Header="Count 8"/>
+                    <GridViewColumn DisplayMemberBinding="{Binding PName9}" Header="Name 9"/>
+                    <GridViewColumn DisplayMemberBinding="{Binding PCount9}" Header="Count 9"/>
+                    <GridViewColumn DisplayMemberBinding="{Binding PName10}" Header="Name 10"/>
+                    <GridViewColumn DisplayMemberBinding="{Binding PCount10}" Header="Count 10"/>
+                    <GridViewColumn DisplayMemberBinding="{Binding PName11}" Header="Name 11"/>
+                    <GridViewColumn DisplayMemberBinding="{Binding PCount11}" Header="Count 11"/>
+                    <GridViewColumn DisplayMemberBinding="{Binding PName12}" Header="Name 12"/>
+                    <GridViewColumn DisplayMemberBinding="{Binding PCount12}" Header="Count 12"/>
+                </GridView>
+            </ListView.View>
+        </ListView>
+    </Grid>
+</plugInInterface:PluginBase>
